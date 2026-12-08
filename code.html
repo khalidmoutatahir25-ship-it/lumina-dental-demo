@@ -1,0 +1,896 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRIDFORGE — Powering the Next Generation of Compute</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#101722',
+        'surface-secondary': '#192536',
+        'surface-card': '#202D3D',
+        'on-surface': '#F4F7FA',
+        'on-surface-variant': '#A6B2C2',
+        'outline': '#344254',
+        'electric-blue': '#3185F5',
+        'on-electric-blue': '#001B3E',
+        'electric-blue-hover': '#418FFF',
+        'electric-blue-tint': '#002F65',
+        'energy-green': '#79D6AD',
+        'on-energy-green': '#002115',
+        'energy-green-tint': '#003826',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-mobile': '56px',
+        'section-tablet': '72px',
+        'section': '96px',
+        'section-lg': '120px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '52px', letterSpacing: '-1.0px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'image-hover': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'image-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'image-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-electric-blue selection:text-on-electric-blue">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Section 01: Navigation -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline">
+      <div class="max-w-7xl mx-auto px-8 h-20 flex items-center justify-between gap-8">
+        <a href="#top" class="flex items-center gap-3 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue rounded">
+          <svg class="w-8 h-8 text-electric-blue shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="28" height="28" rx="2" stroke="currentColor" stroke-width="2"></rect>
+            <path d="M9 16H15L13 24L23 14H17L19 8L9 16Z" fill="#79D6AD"></path>
+          </svg>
+          <span class="font-display text-title-lg text-on-surface tracking-tight uppercase" data-design-text-token="title-lg">GRIDFORGE</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="flex items-center gap-8">
+          <a href="#top" class="font-label text-label-lg text-on-surface hover:text-electric-blue transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="#challenge" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">About</a>
+
+          <div class="relative">
+            <button id="services-menu-btn" type="button" aria-expanded="false" aria-controls="services-dropdown" class="inline-flex items-center gap-1 font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue rounded">
+              <span data-design-text-token="label-lg">Services</span>
+              <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="services-dropdown" class="hidden absolute left-0 top-full mt-3 w-72 bg-surface-card border border-outline rounded p-2 z-50">
+              <a href="#services" class="block px-3 py-2.5 rounded hover:bg-surface-secondary font-label text-label-lg text-on-surface transition-colors duration-state-change">Grid Connection Strategy</a>
+              <a href="#services" class="block px-3 py-2.5 rounded hover:bg-surface-secondary font-label text-label-lg text-on-surface transition-colors duration-state-change">Data Center Power Planning</a>
+              <a href="#services" class="block px-3 py-2.5 rounded hover:bg-surface-secondary font-label text-label-lg text-on-surface transition-colors duration-state-change">Energy Procurement</a>
+              <a href="#services" class="block px-3 py-2.5 rounded hover:bg-surface-secondary font-label text-label-lg text-on-surface transition-colors duration-state-change">Battery Storage Solutions</a>
+            </div>
+          </div>
+
+          <a href="#projects" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Projects</a>
+          <a href="#insights" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Insights</a>
+          <a href="#contact" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Contact</a>
+        </nav>
+
+        <div class="flex items-center shrink-0">
+          <!-- COMPONENT: button-primary -->
+          <a href="#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-electric-blue text-on-electric-blue hover:bg-electric-blue-hover rounded font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+            <span data-design-text-token="label-lg">Request Consultation</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Section 02: Hero -->
+      <section class="bg-surface border-b border-outline pt-section pb-section">
+        <div class="max-w-7xl mx-auto px-8">
+          <div class="grid grid-cols-12 gap-gutter-lg items-center">
+            <div class="col-span-7 flex flex-col gap-gutter-lg">
+              <div class="inline-flex items-center gap-2 self-start px-3 py-1 bg-surface-secondary border border-outline rounded-sm">
+                <span class="w-2 h-2 rounded-full bg-energy-green" aria-hidden="true"></span>
+                <span class="font-mono text-mono-sm text-energy-green uppercase" data-design-text-token="mono-sm">HYPERSCALE GRID &amp; POWER INFRASTRUCTURE</span>
+              </div>
+
+              <h1 class="font-display text-display-lg text-on-surface uppercase text-balance" data-design-text-token="display-lg">
+                POWERING THE NEXT GENERATION OF COMPUTE.
+              </h1>
+
+              <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+                GRIDFORGE engineers high-voltage grid connections, dedicated substations, and utility-scale battery storage systems that de-risk megawatt-to-gigawatt power delivery for AI data centers.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-gutter-md pt-2">
+                <!-- COMPONENT: button-primary -->
+                <a href="#services" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-electric-blue text-on-electric-blue hover:bg-electric-blue-hover rounded font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+                  <span data-design-text-token="label-lg">Explore Our Capabilities</span>
+                </a>
+
+                <!-- COMPONENT: button-secondary -->
+                <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-surface-card text-on-surface border border-outline hover:border-electric-blue rounded font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+                  <span data-design-text-token="label-lg">Discuss Your Project</span>
+                </a>
+              </div>
+
+              <div class="grid grid-cols-3 gap-gutter-md pt-6 border-t border-outline">
+                <div class="flex flex-col gap-1">
+                  <span class="font-mono text-mono-sm text-on-surface-variant uppercase" data-design-text-token="mono-sm">INTERCONNECT PIPELINE</span>
+                  <span class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">4.8 GW</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span class="font-mono text-mono-sm text-on-surface-variant uppercase" data-design-text-token="mono-sm">PRIMARY VOLTAGE</span>
+                  <span class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">132–400 kV</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span class="font-mono text-mono-sm text-on-surface-variant uppercase" data-design-text-token="mono-sm">UPTIME ARCHITECTURE</span>
+                  <span class="font-headline text-headline-sm text-energy-green tabular-nums" data-design-text-token="headline-sm">99.999%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-span-5">
+              <div class="bg-surface-card border border-outline rounded-md overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAsQMJZaqr5kVZAsyf1euVIG_0EYtRECaO3azolTeLs9Ub7_6Q658WLoqpnB-A5YgSqmA1J8ZZquTp9CY1zTjWqjkhlQjjUHojs2HhzJMZATNLSDRxt0kWdLekfQbo7-cQdy6R1hDje7yZX_uMLnRlUkj8MRYx_ZSyNrxMWo26A6Kzz2vuNBtJuDHtsonywAqa8zLqK8O9STQ369phPyVGawkoYS02DFalKxR6cLeN0wvEmKxjMWMNlFIk" alt="Hyperscale AI data center campus and adjacent 400 kV electrical substation at dusk" class="w-full h-[480px] object-cover">
+                <div class="p-4 bg-surface-secondary border-t border-outline flex items-center justify-between gap-4">
+                  <span class="font-mono text-mono-sm text-on-surface-variant uppercase" data-design-text-token="mono-sm">SUBSTATION BAY 04 // DUAL-FEED</span>
+                  <span class="font-mono text-mono-sm text-energy-green tabular-nums" data-design-text-token="mono-sm">320 MW ONLINE</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 03: Trust and Statistics -->
+      <section class="bg-surface-secondary border-b border-outline py-12">
+        <div class="max-w-7xl mx-auto px-8">
+          <div class="grid grid-cols-4 gap-gutter-lg">
+            <div class="bg-surface-card border border-outline rounded p-6 flex flex-col gap-2">
+              <span class="font-display text-display-md text-on-surface tabular-nums" data-design-text-token="display-md">4.8 GW</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Infrastructure capacity supported across active utility queues</span>
+            </div>
+            <div class="bg-surface-card border border-outline rounded p-6 flex flex-col gap-2">
+              <span class="font-display text-display-md text-on-surface tabular-nums" data-design-text-token="display-md">64</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Utility-scale substations and data center power projects delivered</span>
+            </div>
+            <div class="bg-surface-card border border-outline rounded p-6 flex flex-col gap-2">
+              <span class="font-display text-display-md text-energy-green tabular-nums" data-design-text-token="display-md">18.5 TWh</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Annual clean and firm energy capacity enabled via PPAs</span>
+            </div>
+            <div class="bg-surface-card border border-outline rounded p-6 flex flex-col gap-2">
+              <span class="font-display text-display-md text-on-surface tabular-nums" data-design-text-token="display-md">14</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Countries served across North America, Europe, and Nordics</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 04: The Infrastructure Challenge -->
+      <section id="challenge" class="bg-surface border-b border-outline py-section">
+        <div class="max-w-7xl mx-auto px-8">
+          <div class="grid grid-cols-12 gap-gutter-xl items-center">
+            <div class="col-span-5">
+              <div class="bg-surface-card border border-outline rounded-md overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA6Y99heapiRQ3Lz8Vfpm5WbJ26jSLjsxcUT_0CMFzjz9V-tZqee6TP44l4TQRY9L2Aa4bRpESmfHXk3oO5veR1HxCeFuZDVJE5cK9c5Z6XUvZBG58Jl_haLIEyg901bOfDDJHqYT4iod3bgie_H3nhrE8jxI3Ww7PZtRi2Ft0t2rH8KK1m1EzOqEKxSk5NTRCERYegKj23XNwr_XpWc7pZ8zjhD_BX6gH7j3Gb7iWKTj3gf_jgXg5OABiq9s-RjQ" alt="400 kV high-voltage electrical substation gantries and transformers" class="w-full h-[420px] object-cover">
+              </div>
+            </div>
+
+            <div class="col-span-7 flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-3">
+                <span class="font-mono text-mono-sm text-energy-green uppercase" data-design-text-token="mono-sm">THE INFRASTRUCTURE CHALLENGE</span>
+                <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+                  Compute growth is now constrained by grid capacity, not silicon.
+                </h2>
+                <p class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+                  Modern AI training clusters demand 100 MW to 1 GW+ of continuous, high-density power. Multi-year utility interconnection queues, substation transformer lead times, and transmission bottlenecks delay deployment unless power infrastructure is engineered from day one.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-3 gap-gutter-md pt-2">
+                <div class="bg-surface-secondary border border-outline rounded p-5 flex flex-col gap-2">
+                  <span class="material-symbols-outlined text-electric-blue" aria-hidden="true">verified_user</span>
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Reliability</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">N+1 and 2N substation topologies engineered for zero-interruption AI workloads.</p>
+                </div>
+                <div class="bg-surface-secondary border border-outline rounded p-5 flex flex-col gap-2">
+                  <span class="material-symbols-outlined text-electric-blue" aria-hidden="true">lan</span>
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Scalability</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Phased megawatt expansion from initial 50 MW halls to multi-hundred MW campuses.</p>
+                </div>
+                <div class="bg-surface-secondary border border-outline rounded p-5 flex flex-col gap-2">
+                  <span class="material-symbols-outlined text-energy-green" aria-hidden="true">bolt</span>
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Energy Availability</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Co-located BESS and firm power procurement to bridge grid constraints.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 05: Core Services -->
+      <section id="services" class="bg-surface-secondary border-b border-outline py-section">
+        <div class="max-w-7xl mx-auto px-8 flex flex-col gap-gutter-xl">
+          <div class="flex items-end justify-between gap-8">
+            <div class="flex flex-col gap-3 max-w-2xl">
+              <span class="font-mono text-mono-sm text-energy-green uppercase" data-design-text-token="mono-sm">CORE SERVICES</span>
+              <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+                End-to-end power engineering for mission-critical compute.
+              </h2>
+            </div>
+            <a href="#contact" class="font-label text-label-lg text-energy-green hover:text-on-surface inline-flex items-center gap-2 shrink-0 transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">View All Capabilities</span>
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-12 gap-gutter-lg items-stretch">
+            <!-- Service 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="col-span-4 bg-surface-card border border-outline rounded overflow-hidden flex flex-col justify-between h-full">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBN2WJUCNz3py1MpWcTUHmsYdqh7qRaN1BbVF481-Ktq5ZvRPjuplpaXNthdaxMv44FysnSi7Az5dXznrKRJl8wAwwKpyzjVSa2pDxnA4unTX9dTMw3ceVByZHPxde_YHG1dEDpj2Jziwz5kcqZXtYcOb5PEZTXx89Vt5hhRosScWUkThPaHSI7EZHpjB8gmYsom9E56b4rDRlZUKeqNrU44SEJ1uDjfQBfeMYUSJL6gzNZsyeUqZtVxPx4iIl1ufcz" alt="High-voltage transmission towers at twilight" class="w-full h-48 object-cover border-b border-outline">
+                <div class="p-6 flex flex-col gap-3">
+                  <span class="font-mono text-mono-sm text-energy-green uppercase" data-design-text-token="mono-sm">01 // INTERCONNECTION</span>
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Grid Connection Strategy</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                    Utility queue navigation, load flow studies, and 132–400 kV transmission corridor securing for rapid site energization.
+                  </p>
+                </div>
+              </div>
+              <footer class="px-6 py-4 border-t border-outline">
+                <a href="#contact" class="inline-flex items-center gap-2 font-label text-label-lg text-energy-green hover:text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Explore Service</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Service 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="col-span-4 bg-surface-card border border-outline rounded overflow-hidden flex flex-col justify-between h-full">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1BDGXku561Rm3O4J7XH4LtVfxpu2MrrW-EWZCb9Ci8Sk5hwWAoCvn9XuElDak5N4UvkvSbk-MinhPNDrp_2znfdHPbPGIQ8X4kOw_Wt7AgTuZbN57wf3BjL4lQRa00sdF3LfvRPy94_T9x1cQ3Q5fC-o1sBwF1N6RcMEV_qThXd589sTHpxvBDZXY84xWTR2CrAtBkKd7y2pe9shUL-Lme7YeTa2RjnxHJ0kNISlTq5M_WAtQ9rqLbpnZOoi5MLEM" alt="Hyperscale data center medium-voltage switchgear hall" class="w-full h-48 object-cover border-b border-outline">
+                <div class="p-6 flex flex-col gap-3">
+                  <span class="font-mono text-mono-sm text-energy-green uppercase" data-design-text-token="mono-sm">02 // CAMPUS POWER</span>
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Data Center Power Planning</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                    Dedicated substation design, medium-voltage distribution, and fault-tolerant electrical architecture for high-density racks.
+                  </p>
+                </div>
+              </div>
+              <footer class="px-6 py-4 border-t border-outline">
+                <a href="#contact" class="inline-flex items-center gap-2 font-label text-label-lg text-energy-green hover:text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Explore Service</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Service 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="col-span-4 bg-surface-card border border-outline rounded overflow-hidden flex flex-col justify-between h-full">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDZ5TWk8SAwFEhzQSPISxmg9IAB1gVWJQhAVH3lui9_pZUMmktsqGAnzEbXgm41qoCCwMmJ7WiqsTVBKoGF25AWYaCDyqxMlTHzR701Ku6XtSXDk-O9DksI2vf0t2TS8SkdvfAuAJ2fkC2CThJYHKtr1xYfpPYUhH7LT-Q5j-J0wH-Ci63MhjXCMEjkrbDBnY5CAWwr5-miQnUDFPvA9R3AYBvvdz74DxRiIW4ggOZv_ZorrggDfbmX8t83ruJMGg" alt="Utility-scale battery energy storage system containers" class="w-full h-48 object-cover border-b border-outline">
+                <div class="p-6 flex flex-col gap-3">
+                  <span class="font-mono text-mono-sm text-energy-green uppercase" data-design-text-token="mono-sm">03 // STORAGE SYSTEMS</span>
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Battery Energy Storage</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                    Co-located LFP battery storage systems providing peak shaving, frequency response, and backup bridge power.
+                  </p>
+                </div>
+              </div>
+              <footer class="px-6 py-4 border-t border-outline">
+                <a href="#contact" class="inline-flex items-center gap-2 font-label text-label-lg text-energy-green hover:text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Explore Service</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Service 4 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="col-span-6 bg-surface-card border border-outline rounded p-6 flex flex-col justify-between gap-6 h-full">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-4">
+                  <span class="font-mono text-mono-sm text-energy-green uppercase" data-design-text-token="mono-sm">04 // COMMERCIAL POWER</span>
+                  <span class="material-symbols-outlined text-electric-blue" aria-hidden="true">handshake</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Energy Procurement</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Long-term baseload and renewable Power Purchase Agreements (PPAs), behind-the-meter generation structuring, and wholesale tariff optimization across deregulated markets.
+                </p>
+              </div>
+              <footer class="pt-4 border-t border-outline">
+                <a href="#contact" class="inline-flex items-center gap-2 font-label text-label-lg text-energy-green hover:text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Explore Service</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Service 5 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="col-span-6 bg-surface-card border border-outline rounded p-6 flex flex-col justify-between gap-6 h-full">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-4">
+                  <span class="font-mono text-mono-sm text-energy-green uppercase" data-design-text-token="mono-sm">05 // TECHNICAL ADVISORY</span>
+                  <span class="material-symbols-outlined text-electric-blue" aria-hidden="true">engineering</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Infrastructure Consulting</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Site due diligence, grid feasibility modeling, owner&#39;s engineering, and EPC technical oversight from land acquisition through commissioning.
+                </p>
+              </div>
+              <footer class="pt-4 border-t border-outline">
+                <a href="#contact" class="inline-flex items-center gap-2 font-label text-label-lg text-energy-green hover:text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Explore Service</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 06: How Infrastructure Connects -->
+      <section class="bg-surface border-b border-outline py-section">
+        <div class="max-w-7xl mx-auto px-8 flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-3 max-w-2xl">
+            <span class="font-mono text-mono-sm text-energy-green uppercase" data-design-text-token="mono-sm">SYSTEM ARCHITECTURE</span>
+            <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              How GRIDFORGE connects generation to compute.
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Select any stage in the power delivery chain to inspect voltage levels, redundancy targets, and engineering scope.
+            </p>
+          </div>
+
+          <!-- Interactive 5-Node Diagram (Webflow Tabs-compatible structure) -->
+          <div class="flex flex-col gap-gutter-lg">
+            <div class="grid grid-cols-5 gap-gutter-md items-stretch" role="tablist" aria-label="Power infrastructure stages">
+              <button type="button" role="tab" aria-selected="true" data-stage="supply" class="stage-tab bg-surface-card border border-electric-blue rounded p-5 text-left flex flex-col justify-between gap-4 transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-mono-sm text-energy-green tabular-nums">STAGE 01</span>
+                  <span class="material-symbols-outlined text-electric-blue" aria-hidden="true">bolt</span>
+                </div>
+                <div>
+                  <h3 class="font-headline text-title-lg text-on-surface">Energy Supply</h3>
+                  <p class="font-mono text-mono-sm text-on-surface-variant mt-1">Firm &amp; Renewable PPA</p>
+                </div>
+              </button>
+
+              <button type="button" role="tab" aria-selected="false" data-stage="grid" class="stage-tab bg-surface-secondary border border-outline hover:border-electric-blue rounded p-5 text-left flex flex-col justify-between gap-4 transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">STAGE 02</span>
+                  <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">cable</span>
+                </div>
+                <div>
+                  <h3 class="font-headline text-title-lg text-on-surface">Grid Connection</h3>
+                  <p class="font-mono text-mono-sm text-on-surface-variant mt-1">132–400 kV Tie-In</p>
+                </div>
+              </button>
+
+              <button type="button" role="tab" aria-selected="false" data-stage="substation" class="stage-tab bg-surface-secondary border border-outline hover:border-electric-blue rounded p-5 text-left flex flex-col justify-between gap-4 transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">STAGE 03</span>
+                  <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">electrical_services</span>
+                </div>
+                <div>
+                  <h3 class="font-headline text-title-lg text-on-surface">Substation</h3>
+                  <p class="font-mono text-mono-sm text-on-surface-variant mt-1">Step-Down to 33 kV</p>
+                </div>
+              </button>
+
+              <button type="button" role="tab" aria-selected="false" data-stage="datacenter" class="stage-tab bg-surface-secondary border border-outline hover:border-electric-blue rounded p-5 text-left flex flex-col justify-between gap-4 transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">STAGE 04</span>
+                  <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">dns</span>
+                </div>
+                <div>
+                  <h3 class="font-headline text-title-lg text-on-surface">Data Center</h3>
+                  <p class="font-mono text-mono-sm text-on-surface-variant mt-1">2N Compute Halls</p>
+                </div>
+              </button>
+
+              <button type="button" role="tab" aria-selected="false" data-stage="bess" class="stage-tab bg-surface-secondary border border-outline hover:border-electric-blue rounded p-5 text-left flex flex-col justify-between gap-4 transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">STAGE 05</span>
+                  <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">battery_charging_full</span>
+                </div>
+                <div>
+                  <h3 class="font-headline text-title-lg text-on-surface">Battery Storage</h3>
+                  <p class="font-mono text-mono-sm text-on-surface-variant mt-1">4-Hr LFP Resilience</p>
+                </div>
+              </button>
+            </div>
+
+            <!-- Specification Readout Panel -->
+            <div class="bg-surface-card border border-outline rounded p-6 grid grid-cols-12 gap-gutter-lg items-center">
+              <div class="col-span-8 flex flex-col gap-2">
+                <span id="stage-kicker" class="font-mono text-mono-sm text-energy-green uppercase">STAGE 01 // GENERATION &amp; PROCUREMENT</span>
+                <h3 id="stage-title" class="font-headline text-headline-sm text-on-surface">Utility-Scale Energy Supply</h3>
+                <p id="stage-desc" class="font-body text-body-md text-on-surface-variant">
+                  We structure 24/7 carbon-free and firm baseload power portfolios combining hydro, nuclear, wind, and solar PPAs matched to hyperscale load profiles.
+                </p>
+              </div>
+              <div class="col-span-4 border-l border-outline pl-6 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-on-surface-variant">TARGET VOLTAGE</span>
+                  <span id="stage-voltage" class="font-mono text-mono-md text-on-surface tabular-nums">400 kV AC</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-on-surface-variant">DELIVERY HORIZON</span>
+                  <span id="stage-horizon" class="font-mono text-mono-md text-energy-green tabular-nums">12–24 MO</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 07: Featured Projects -->
+      <section id="projects" class="bg-surface-secondary border-b border-outline py-section">
+        <div class="max-w-7xl mx-auto px-8 flex flex-col gap-gutter-xl">
+          <div class="flex items-end justify-between gap-8">
+            <div class="flex flex-col gap-3 max-w-2xl">
+              <span class="font-mono text-mono-sm text-energy-green uppercase" data-design-text-token="mono-sm">FEATURED PROJECTS</span>
+              <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+                Proven megawatt delivery across global markets.
+              </h2>
+            </div>
+            <a href="#contact" class="font-label text-label-lg text-energy-green hover:text-on-surface inline-flex items-center gap-2 shrink-0 transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">All Case Studies</span>
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Project 1 -->
+            <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-surface-card border border-outline hover:border-electric-blue rounded overflow-hidden flex flex-col justify-between h-full transition-colors duration-state-change">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBWhTZILM-9nXh7eNm92AHm_mjL2tOVHFigoMlWbg0E2R7hG0rF28Z2USCtMG4fjD9dfWvl7-AwWw-4umkGwOdhWqQCaeO34NpkdxtjA8x8gt9OF9of92_EHduTVUVCD8UYUa9_A5SsNae7nktEIP2CMRbi06oH_spZDlnoHs1UErHsVGHXZ_XWE46dnB5WV9Yw0ktPWge6782T0p47PHd93FGsKLGVMqS39_5iMlMYQS0Pz7T8U64Pr9ytX4KjiPk" alt="Nordic Hyperscale Campus data center facility" class="w-full h-56 object-cover border-b border-outline">
+                <div class="p-6 flex flex-col gap-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-1 bg-electric-blue-tint text-on-surface border border-outline rounded-sm font-mono text-mono-sm uppercase">AI DATA CENTER</span>
+                    <span class="font-mono text-mono-sm text-energy-green tabular-nums">480 MW</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-on-surface group-hover:text-energy-green transition-colors duration-state-change" data-design-text-token="title-lg">Nordic Hyperscale Campus</h3>
+                  <div class="grid grid-cols-2 gap-3 pt-2 border-t border-outline">
+                    <div>
+                      <span class="block font-mono text-mono-sm text-on-surface-variant">LOCATION</span>
+                      <span class="font-body text-body-sm text-on-surface">Luleå, Sweden</span>
+                    </div>
+                    <div>
+                      <span class="block font-mono text-mono-sm text-on-surface-variant">TECHNOLOGY</span>
+                      <span class="font-body text-body-sm text-on-surface">400 kV Hydro GIS</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <footer class="px-6 py-4 border-t border-outline">
+                <a href="#contact" class="inline-flex items-center gap-2 font-label text-label-lg text-energy-green hover:text-on-surface transition-colors duration-state-change">
+                  <span>View Project</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Project 2 -->
+            <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-surface-card border border-outline hover:border-electric-blue rounded overflow-hidden flex flex-col justify-between h-full transition-colors duration-state-change">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB0pbSI_IDMKzoBdmw66IDv_m0_zWE-hqC070Gg92o2qkngN9G9jkZa1WKWdaeX2aUkCaUjGSIARD0pQxilqVqTOCjHxfLLR1JM48GZEESNKwBnkLIjPqnZJA_0vMhJDWF_MbJTb-nHFrPvFt43qqonoO2YnTrZHC3mmBjsj9O7vamKeREbUcd3etymcWsgeA5Euw8iRhNPtoJ7iovUTUrlmwe9K6lgYjT2Q5QOVRAQH3qIhenKUMTc_Klmdw" alt="West Texas utility-scale BESS facility" class="w-full h-56 object-cover border-b border-outline">
+                <div class="p-6 flex flex-col gap-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-1 bg-energy-green-tint text-energy-green border border-outline rounded-sm font-mono text-mono-sm uppercase">BATTERY STORAGE</span>
+                    <span class="font-mono text-mono-sm text-energy-green tabular-nums">350 MW / 1.4 GWh</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-on-surface group-hover:text-energy-green transition-colors duration-state-change" data-design-text-token="title-lg">Permian Basin Grid BESS</h3>
+                  <div class="grid grid-cols-2 gap-3 pt-2 border-t border-outline">
+                    <div>
+                      <span class="block font-mono text-mono-sm text-on-surface-variant">LOCATION</span>
+                      <span class="font-body text-body-sm text-on-surface">West Texas, USA</span>
+                    </div>
+                    <div>
+                      <span class="block font-mono text-mono-sm text-on-surface-variant">TECHNOLOGY</span>
+                      <span class="font-body text-body-sm text-on-surface">LFP Grid-Forming</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <footer class="px-6 py-4 border-t border-outline">
+                <a href="#contact" class="inline-flex items-center gap-2 font-label text-label-lg text-energy-green hover:text-on-surface transition-colors duration-state-change">
+                  <span>View Project</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Project 3 -->
+            <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-surface-card border border-outline hover:border-electric-blue rounded overflow-hidden flex flex-col justify-between h-full transition-colors duration-state-change">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxyzoEX4ZbNqtiabWtyjNQLRCVm9G14GF5mlWXPDOXH4MtNBssQiER0WV2ukmiUoxR7MwmZh4Sz5a-N1lGVZh2Ly0-nGmJHjYCqq5_bWfy26982FM1q7tuNN0SPcRrO6j35m3vxDywmZmsF0DkJYqWjzOXRy1Xq4Y2KY2LDpYB38T-ywSDyCgeEuiFhKhLFS40XGzomOcXgGQkLrDI6dvHx4nSx9lvKiIt9KboUikhI7_ZHSPFBHkC3-PxzrZAcPHN4g" alt="Rhine Valley 380 kV electrical substation" class="w-full h-56 object-cover border-b border-outline">
+                <div class="p-6 flex flex-col gap-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-1 bg-electric-blue-tint text-on-surface border border-outline rounded-sm font-mono text-mono-sm uppercase">GRID SUBSTATION</span>
+                    <span class="font-mono text-mono-sm text-energy-green tabular-nums">320 MW</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-on-surface group-hover:text-energy-green transition-colors duration-state-change" data-design-text-token="title-lg">Rhine Valley Interconnect</h3>
+                  <div class="grid grid-cols-2 gap-3 pt-2 border-t border-outline">
+                    <div>
+                      <span class="block font-mono text-mono-sm text-on-surface-variant">LOCATION</span>
+                      <span class="font-body text-body-sm text-on-surface">North Rhine, DE</span>
+                    </div>
+                    <div>
+                      <span class="block font-mono text-mono-sm text-on-surface-variant">TECHNOLOGY</span>
+                      <span class="font-body text-body-sm text-on-surface">380 kV Dual-Feed</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <footer class="px-6 py-4 border-t border-outline">
+                <a href="#contact" class="inline-flex items-center gap-2 font-label text-label-lg text-energy-green hover:text-on-surface transition-colors duration-state-change">
+                  <span>View Project</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 08: Why GRIDFORGE -->
+      <section class="bg-surface border-b border-outline py-section">
+        <div class="max-w-7xl mx-auto px-8">
+          <div class="grid grid-cols-12 gap-gutter-xl items-start">
+            <div class="col-span-5 flex flex-col gap-4">
+              <span class="font-mono text-mono-sm text-energy-green uppercase" data-design-text-token="mono-sm">WHY GRIDFORGE</span>
+              <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+                Engineered for certainty from grid study to energization.
+              </h2>
+              <p class="font-body text-body-md text-on-surface-variant max-w-prose" data-design-text-token="body-md">
+                We combine high-voltage electrical engineering with commercial energy market expertise so hyperscale developers never wait on avoidable utility bottlenecks.
+              </p>
+            </div>
+
+            <div class="col-span-7 flex flex-col gap-gutter-md">
+              <div class="bg-surface-secondary border border-outline rounded p-5 flex items-start gap-4">
+                <span class="material-symbols-outlined text-electric-blue mt-0.5 shrink-0" aria-hidden="true">precision_manufacturing</span>
+                <div>
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Engineering Expertise</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">Chartered high-voltage engineers experienced in 132–400 kV substations, protection relays, and harmonics modeling.</p>
+                </div>
+              </div>
+              <div class="bg-surface-secondary border border-outline rounded p-5 flex items-start gap-4">
+                <span class="material-symbols-outlined text-electric-blue mt-0.5 shrink-0" aria-hidden="true">architecture</span>
+                <div>
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Infrastructure Planning</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">Phased campus power roadmaps aligned with GPU cluster deployment schedules and long-lead transformer procurement.</p>
+                </div>
+              </div>
+              <div class="bg-surface-secondary border border-outline rounded p-5 flex items-start gap-4">
+                <span class="material-symbols-outlined text-energy-green mt-0.5 shrink-0" aria-hidden="true">trending_up</span>
+                <div>
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Energy Strategy</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">Bankable PPA structuring, behind-the-meter BESS integration, and wholesale grid tariff optimization.</p>
+                </div>
+              </div>
+              <div class="bg-surface-secondary border border-outline rounded p-5 flex items-start gap-4">
+                <span class="material-symbols-outlined text-electric-blue mt-0.5 shrink-0" aria-hidden="true">task_alt</span>
+                <div>
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Reliable Project Delivery</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">Disciplined owner&#39;s engineering and commissioning oversight on schedule across 14 regulatory jurisdictions.</p>
+                </div>
+              </div>
+              <div class="bg-surface-secondary border border-outline rounded p-5 flex items-start gap-4">
+                <span class="material-symbols-outlined text-energy-green mt-0.5 shrink-0" aria-hidden="true">insights</span>
+                <div>
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Technical &amp; Commercial Insight</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">Unified modeling that connects electrical feasibility directly to total cost of power per megawatt-hour.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 09: Industry Insights -->
+      <section id="insights" class="bg-surface-secondary border-b border-outline py-section">
+        <div class="max-w-7xl mx-auto px-8 flex flex-col gap-gutter-xl">
+          <div class="flex items-end justify-between gap-8">
+            <div class="flex flex-col gap-3 max-w-2xl">
+              <span class="font-mono text-mono-sm text-energy-green uppercase" data-design-text-token="mono-sm">INDUSTRY INSIGHTS</span>
+              <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+                Technical briefings on grid policy, substations, and BESS.
+              </h2>
+            </div>
+            <a href="#contact" class="font-label text-label-lg text-energy-green hover:text-on-surface inline-flex items-center gap-2 shrink-0 transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">All Articles</span>
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Article 1 -->
+            <article class="group bg-surface-card border border-outline hover:border-electric-blue rounded overflow-hidden flex flex-col justify-between h-full transition-colors duration-state-change">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDbb_hJArwjLKcwNrNiFBtUCYFhI2nXDMoDBm0L3Gn3BxrcpfmILEh9magdjO9TyzuRgZyjhVUZ5obF4BbTGdaCxLf_f2vyTzISaBRn3JRe0BSq2TExxsZTwJ5XC3FwSzd-JOdr5XIwHbhFHmRJNPCWrYEEOTgrzkPUaXTnGDdCLnhD2sHoJ9VcOXMjciuQMHOjaPFXhm1MOHdPw8cHRj97nGbS9rNg5-0mCbC5XVk859kbHkfEUnzwYVSryNI" alt="High-voltage porcelain insulators against dark sky" class="w-full h-48 object-cover border-b border-outline">
+                <div class="p-6 flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-mono-sm text-energy-green uppercase">GRID STRATEGY</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">NOV 18, 2026</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-on-surface group-hover:text-energy-green transition-colors duration-state-change" data-design-text-token="title-lg">
+                    Navigating 400 kV Interconnection Queues for 200+ MW AI Campuses
+                  </h3>
+                </div>
+              </div>
+              <footer class="px-6 py-4 border-t border-outline">
+                <a href="#contact" class="inline-flex items-center gap-2 font-label text-label-lg text-energy-green hover:text-on-surface transition-colors duration-state-change">
+                  <span>Read Article</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Article 2 -->
+            <article class="group bg-surface-card border border-outline hover:border-electric-blue rounded overflow-hidden flex flex-col justify-between h-full transition-colors duration-state-change">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAWj05vWF7-Q3VahvyhlCKpVzTrPvnL4O1x9IbfMCjDUO6sTQZCOK4lw0Rt4n-oPdNIHOfmwP8bzcOeBtozJqHMOfqHcCIwreXv6ouD65MqtJ7LovLtdwRPm3wEnEEuzhDPsw4ei_dMoxKnWQIyRlnHXh_uOLoW8RajYkF9icPhy62BIBHK_msAl3RjUBkndSpw60uxLCSS8JN18hNNA6UksTAN-iBPs7XNXmy2ZHSkdK3QYenFUEa5XPNfet6AdwHC" alt="Stainless steel liquid-cooling manifold pipes" class="w-full h-48 object-cover border-b border-outline">
+                <div class="p-6 flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-mono-sm text-energy-green uppercase">POWER ENGINEERING</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">NOV 04, 2026</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-on-surface group-hover:text-energy-green transition-colors duration-state-change" data-design-text-token="title-lg">
+                    Designing N+1 Medium-Voltage Distribution for High-Density Liquid Cooling
+                  </h3>
+                </div>
+              </div>
+              <footer class="px-6 py-4 border-t border-outline">
+                <a href="#contact" class="inline-flex items-center gap-2 font-label text-label-lg text-energy-green hover:text-on-surface transition-colors duration-state-change">
+                  <span>Read Article</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Article 3 -->
+            <article class="group bg-surface-card border border-outline hover:border-electric-blue rounded overflow-hidden flex flex-col justify-between h-full transition-colors duration-state-change">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDSoI0oU6vS8nknBGSiV-TDmRJLKWIGjIrWTsT0F3d843F7zxlWgxQwTxG-2II1uBw_X8qYb_WQeRo-7Xm_sjW4VgZDImuG9rm9VL5U3TPrXWxo4VbVk7jhrJUdCGefweziMqCl1wGucLhc0X2PN6drJI33HCaN6qa5-uTqza9wGrCZfu8ZsTwDEgK3nYK4qzMpsz13yxaea0AvUccpkmsrhlSCG_akCPVki5jXtMh12krktsOftD1zX-XPOXMYhFk" alt="Industrial energy control room console" class="w-full h-48 object-cover border-b border-outline">
+                <div class="p-6 flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-mono-sm text-energy-green uppercase">ENERGY STORAGE</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">OCT 21, 2026</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-on-surface group-hover:text-energy-green transition-colors duration-state-change" data-design-text-token="title-lg">
+                    Co-Locating Four-Hour BESS to Mitigate Grid Curtailment &amp; Peak Tariffs
+                  </h3>
+                </div>
+              </div>
+              <footer class="px-6 py-4 border-t border-outline">
+                <a href="#contact" class="inline-flex items-center gap-2 font-label text-label-lg text-energy-green hover:text-on-surface transition-colors duration-state-change">
+                  <span>Read Article</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 10: Final CTA -->
+      <section id="contact" class="bg-surface border-b border-outline py-section-lg">
+        <div class="max-w-7xl mx-auto px-8">
+          <div class="bg-surface-card border border-outline rounded p-12 grid grid-cols-12 gap-gutter-lg items-center">
+            <div class="col-span-8 flex flex-col gap-4">
+              <span class="font-mono text-mono-sm text-energy-green uppercase" data-design-text-token="mono-sm">PROJECT INITIATION</span>
+              <h2 class="font-display text-display-md text-on-surface uppercase text-balance" data-design-text-token="display-md">
+                YOUR NEXT INFRASTRUCTURE PROJECT STARTS HERE.
+              </h2>
+              <p class="font-body text-body-lg text-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+                Engage our grid interconnection and power engineering leads for site feasibility, substation scoping, or BESS co-location advisory.
+              </p>
+            </div>
+            <div class="col-span-4 flex flex-wrap justify-end gap-4">
+              <a href="#top" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-electric-blue text-on-electric-blue hover:bg-electric-blue-hover rounded font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Request Consultation</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Section 11: Footer -->
+    <footer class="bg-surface-secondary py-16">
+      <div class="max-w-7xl mx-auto px-8">
+        <div class="grid grid-cols-12 gap-gutter-xl pb-12 border-b border-outline">
+          <div class="col-span-4 flex flex-col gap-4">
+            <a href="#top" class="flex items-center gap-3">
+              <svg class="w-7 h-7 text-electric-blue shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect x="2" y="2" width="28" height="28" rx="2" stroke="currentColor" stroke-width="2"></rect>
+                <path d="M9 16H15L13 24L23 14H17L19 8L9 16Z" fill="#79D6AD"></path>
+              </svg>
+              <span class="font-display text-title-lg text-on-surface uppercase">GRIDFORGE</span>
+            </a>
+            <p class="font-body text-body-sm text-on-surface-variant max-w-xs">
+              Industrial power engineering, high-voltage grid interconnection, and BESS infrastructure for hyperscale compute.
+            </p>
+          </div>
+
+          <div class="col-span-2 flex flex-col gap-3">
+            <h3 class="font-mono text-mono-sm text-on-surface uppercase">NAVIGATION</h3>
+            <a href="#top" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Home</a>
+            <a href="#challenge" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">About</a>
+            <a href="#projects" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Projects</a>
+            <a href="#insights" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Insights</a>
+            <a href="#contact" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Careers</a>
+          </div>
+
+          <div class="col-span-3 flex flex-col gap-3">
+            <h3 class="font-mono text-mono-sm text-on-surface uppercase">SERVICES</h3>
+            <a href="#services" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Grid Connection Strategy</a>
+            <a href="#services" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Data Center Power Planning</a>
+            <a href="#services" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Energy Procurement</a>
+            <a href="#services" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Battery Storage Solutions</a>
+          </div>
+
+          <div class="col-span-3 flex flex-col gap-3">
+            <h3 class="font-mono text-mono-sm text-on-surface uppercase">CONTACT</h3>
+            <span class="font-mono text-mono-sm text-energy-green">projects@gridforge.energy</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">+44 20 7946 0821</span>
+            <span class="font-body text-body-sm text-on-surface-variant">London • Austin • Frankfurt</span>
+            <div class="flex items-center gap-4 pt-2">
+              <a href="#top" class="font-label text-label-md text-on-surface-variant hover:text-on-surface">LinkedIn</a>
+              <a href="#top" class="font-label text-label-md text-on-surface-variant hover:text-on-surface">X / Twitter</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-8 flex items-center justify-between gap-4">
+          <span class="font-body text-body-sm text-on-surface-variant">© 2026 GRIDFORGE Infrastructure Ltd. All rights reserved.</span>
+          <div class="flex items-center gap-6">
+            <a href="#top" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Style Guide</a>
+            <a href="#top" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Licensing</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('services-menu-btn');
+      var menu = document.getElementById('services-dropdown');
+      if (btn && menu) {
+        btn.addEventListener('click', function () {
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          menu.classList.toggle('hidden');
+        });
+      }
+
+      var stages = {
+        supply: {
+          kicker: 'STAGE 01 // GENERATION & PROCUREMENT',
+          title: 'Utility-Scale Energy Supply',
+          desc: 'We structure 24/7 carbon-free and firm baseload power portfolios combining hydro, nuclear, wind, and solar PPAs matched to hyperscale load profiles.',
+          voltage: '400 kV AC',
+          horizon: '12–24 MO'
+        },
+        grid: {
+          kicker: 'STAGE 02 // TRANSMISSION INTERCONNECT',
+          title: 'High-Voltage Grid Connection',
+          desc: 'Utility queue management, system impact studies, and dual-circuit transmission tie-ins engineered to eliminate single points of failure.',
+          voltage: '132–400 kV',
+          horizon: '18–36 MO'
+        },
+        substation: {
+          kicker: 'STAGE 03 // STEP-DOWN TRANSFORMATION',
+          title: 'Dedicated Campus Substation',
+          desc: 'Gas-insulated (GIS) and air-insulated (AIS) substations with N+1 power transformers stepping transmission power down to 33 kV campus distribution.',
+          voltage: '400 / 33 kV',
+          horizon: '14–22 MO'
+        },
+        datacenter: {
+          kicker: 'STAGE 04 // HYPERSCALE COMPUTE LOAD',
+          title: 'Data Center Power Distribution',
+          desc: 'Fault-tolerant medium-voltage switchgear, UPS systems, and busway architecture engineered for 100+ kW liquid-cooled AI server racks.',
+          voltage: '33 kV / 415 V',
+          horizon: '99.999% SLA'
+        },
+        bess: {
+          kicker: 'STAGE 05 // GRID-FORMING RESILIENCE',
+          title: 'Battery Energy Storage System',
+          desc: 'Co-located LFP battery storage delivering synthetic inertia, peak demand shaving, and seamless bridge power during grid transients.',
+          voltage: '33 kV BESS',
+          horizon: '4-HR DURATION'
+        }
+      };
+
+      var tabs = document.querySelectorAll('.stage-tab');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-stage');
+          var data = stages[key];
+          if (!data) return;
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-surface-card', 'border-electric-blue');
+            t.classList.add('bg-surface-secondary', 'border-outline');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.remove('bg-surface-secondary', 'border-outline');
+          tab.classList.add('bg-surface-card', 'border-electric-blue');
+          document.getElementById('stage-kicker').textContent = data.kicker;
+          document.getElementById('stage-title').textContent = data.title;
+          document.getElementById('stage-desc').textContent = data.desc;
+          document.getElementById('stage-voltage').textContent = data.voltage;
+          document.getElementById('stage-horizon').textContent = data.horizon;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
